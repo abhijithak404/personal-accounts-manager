@@ -157,8 +157,10 @@ input[type=checkbox]{width:22px;height:22px;margin:0;accent-color:var(--b)}
 .net{background:var(--card);border-radius:14px;padding:10px 14px;font-weight:700;font-size:15px;margin-bottom:22px}
 .queue li{min-height:78px}
 
-select{display:block;width:100%;min-height:50px;margin-top:6px;padding:4px 12px;border:1.5px solid #8d98ab;border-radius:10px;background:#fff}
+select{display:block;width:100%;min-height:50px;margin-top:6px;padding:4px 44px 4px 14px;border:1.5px solid #8d98ab;border-radius:10px;cursor:pointer;-webkit-appearance:none;appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231170dc' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 14px center/20px;transition:border-color .2s}
+select:hover{border-color:var(--b)}
 .sel{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}.sel label{font-size:15px;font-weight:700}
+@media(max-width:480px){.sel{grid-template-columns:1.6fr 1fr;gap:10px}select{padding:4px 34px 4px 12px;background-position:right 10px center}}
 .recon{display:grid;grid-template-columns:minmax(0,1fr) 92px minmax(0,1fr);font-size:15px;line-height:1.45}
 .recon>*{padding:12px 0;border-top:1px solid var(--line)}.recon>:nth-child(-n+3){border:0;padding-top:0}
 .recon .c{display:grid;place-items:center}.recon .r{text-align:right}
@@ -230,7 +232,6 @@ header{position:sticky;top:0;z-index:20;padding:14px 0;margin-bottom:-92px;point
 .more{display:none}
 .seg{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:#eef3fb;flex:none}
 .seg::before{content:'';position:absolute;inset:3px auto 3px 3px;width:calc(50% - 3px);border-radius:9px;background:#fff;box-shadow:0 2px 7px #3d5a9a33;transition:translate .32s cubic-bezier(.3,1.35,.5,1)}
-.seg[data-r=india]::before{translate:100% 0}
 .seg button{position:relative;border:0;background:none;min-height:38px;padding:2px 13px;border-radius:9px;font-weight:700;font-size:15px;color:var(--g);transition:color .2s,scale .15s}
 .seg button[aria-pressed=true]{color:var(--b)}
 .burger{display:none;width:44px;height:44px;border:0;border-radius:12px;background:#eef3fb;padding:0;position:relative;flex:none}
@@ -371,8 +372,8 @@ summary{transition:background .2s}summary:hover{background:#e8f1fe}
 details::details-content{height:0;overflow:clip;transition:height .35s cubic-bezier(.2,.8,.2,1),content-visibility .35s allow-discrete}details[open]::details-content{height:auto}
 footer li a{transition:translate .2s,color .2s}footer li a:hover{translate:3px 0}
 
-@media(max-width:1260px){
-  .burger{display:block}.seg.top{margin-left:auto}
+@media(max-width:1080px){
+  .burger{display:block}.cta{margin-left:auto}
   #nav{position:absolute;top:calc(100% + 8px);left:0;right:0;margin:0;display:grid;padding:12px 18px 18px;border-radius:18px;background:#fff;box-shadow:0 24px 60px #1f3d7a40,inset 0 0 0 1px #e3e8f1;font-size:18px;visibility:hidden;opacity:0;transform:translateY(-10px) scale(.98);transform-origin:50% 0;transition:opacity .2s,transform .25s cubic-bezier(.2,.8,.2,1),visibility .2s}
   #nav.open{visibility:visible;opacity:1;transform:none}
   #nav>a{padding:13px 8px;color:var(--k);border-top:1px solid var(--line)}#nav>.glide+a{border:0}.glide{display:none}
@@ -390,8 +391,8 @@ footer li a{transition:translate .2s,color .2s}footer li a:hover{translate:3px 0
 }
 @media(max-width:1020px){.orbit{display:none}.bar{width:calc(100% - 40px)}}
 @media(max-width:760px){
-  header{padding:10px 0;margin-bottom:-84px}.bar{width:calc(100% - 20px);padding-left:12px;gap:10px}.brand{font-size:17px;margin-right:auto}.cta,.seg.top{display:none}
-  .more{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--line)}.more .seg button{min-height:46px;font-size:16px}
+  header{padding:10px 0;margin-bottom:-84px}.bar{width:calc(100% - 20px);padding-left:12px;gap:10px}.brand{font-size:17px;margin-right:auto}.cta{display:none}
+  .more{display:grid;gap:12px;padding-top:16px;border-top:1px solid var(--line)}
   .hero{padding-top:124px}.hero h1{font-size:clamp(32px,9.4vw,46px)}.rings{top:660px;width:900px;height:900px}.rings i+i{inset:90px}.rings i+i+i{inset:180px}
   .show{padding-bottom:28px}.area{grid-template-columns:minmax(0,1fr);padding:16px 12px 48px;gap:12px}.box,.kpi>div{padding:14px}.recs .dt,.recs .ct{display:none}.recs tr>:nth-child(2){padding-left:0}.recs td:nth-child(2){white-space:normal}.recs table{font-size:13.5px}.bars{left:38px}.ring{margin-inline:auto}
   .kpi{gap:10px}.kpi b{font-size:clamp(14.5px,4.5vw,18px)}.kpi small{white-space:normal;flex-wrap:wrap;gap:3px 6px;line-height:1.35}.dbtop{flex-wrap:wrap}.side>button{min-height:44px}
@@ -426,9 +427,8 @@ footer li a{transition:translate .2s,color .2s}footer li a:hover{translate:3px 0
   <nav id="nav" aria-label="Main">
     <span class="glide" aria-hidden="true"></span>
     <a href="#how">How it works</a><a href="#entries">Entries</a><a href="#approvals">Approvals</a><a href="#tax">India tax</a><a href="#security">Security</a><a href="#faq">Questions</a>
-    <div class="more"><div class="seg" role="group" aria-label="Region shown on this page"><button data-set="oman">Oman</button><button data-set="india">India</button></div><a class="btn" href="#demo">Request a demo</a></div>
+    <div class="more"><a class="btn" href="#demo">Request a demo</a></div>
   </nav>
-  <div class="seg top" role="group" aria-label="Region shown on this page"><button data-set="oman">Oman</button><button data-set="india">India</button></div>
   <a class="btn m cta" href="#demo">Request a demo</a>
   <button class="burger" id="burger" aria-label="Menu" aria-controls="nav" aria-expanded="false"></button>
 </div></header>
@@ -454,7 +454,7 @@ footer li a{transition:translate .2s,color .2s}footer li a:hover{translate:3px 0
         <div class="me"><span class="av" aria-hidden="true">AD</span><span><b>Administrator</b><br>Every region</span></div>
       </div>
       <div class="area">
-        <div class="row dbtop"><div><b class="ttl"><span data-t="place"></span> dashboard</b><span class="g s">December 2026, in <span data-t="cur"></span></span></div>
+        <div class="row dbtop"><div><b class="ttl">Finance dashboard</b><span class="g s">December 2026, in <span data-t="cur"></span></span></div>
           <div class="seg per" role="group" aria-label="Chart period" data-r="six"><button data-p="6" aria-pressed="true">6 months</button><button data-p="3" aria-pressed="false">3 months</button></div></div>
         <div class="kpi n" id="kpi"></div>
         <div class="box flow">
@@ -504,7 +504,7 @@ footer li a{transition:translate .2s,color .2s}footer li a:hover{translate:3px 0
 </div></section>
 
 <section id="regions"><div class="w">
-  <div class="head"><h2>One app, separate books for every country</h2><p>Each region keeps its own accounts, records, approvals, ledger and reports.</p></div>
+  <div class="head"><h2>One app, separate books for every country</h2><p>Oman and India are ready today, and more regions can be added. Each one keeps its own accounts, records, approvals, ledger and reports.</p></div>
   <div class="grid g2 lands">
     <button data-set="oman"><img src="images/region-oman.jpg" width="1920" height="1080" loading="lazy" alt=""><span class="nm">Oman</span><span class="go"></span><span class="bal n">OMR 18,420.500</span><span class="g">Omani rial, January to December</span></button>
     <button data-set="india"><img src="images/region-india.jpg" width="1920" height="1080" loading="lazy" alt=""><span class="nm">India</span><span class="go"></span><span class="bal n">INR 11,05,230.00</span><span class="g">Indian rupee, April to March</span></button>
@@ -745,7 +745,7 @@ $('#tamper').onclick=()=>{bad=!bad;log()};
 
 function show(){
   const x=r(),T={place:x.place,cur:x.cur,rent:$m(x.rent),client:z(2400),paper:f(12.4*x.k),toner:f(26.25*x.k),bill:f(38.65*x.k),part:z(2000),whole:z(3000)};x.lim.forEach((l,i)=>T['l'+i]='Up to '+$m(l,x,0));
-  $$('[data-t]').forEach(e=>{if(e.textContent&&e.textContent!==T[e.dataset.t]&&!still)e.animate([{opacity:0},{opacity:1}],350);e.textContent=T[e.dataset.t]});$$('.seg:not(.per)').forEach(e=>e.dataset.r=rg);
+  $$('[data-t]').forEach(e=>{if(e.textContent&&e.textContent!==T[e.dataset.t]&&!still)e.animate([{opacity:0},{opacity:1}],350);e.textContent=T[e.dataset.t]});
   $$('[data-set]').forEach(b=>{const on=b.dataset.set===rg;b.setAttribute('aria-pressed',on);const g=b.querySelector('.go');if(g)g.textContent=on?'Open':'Switch'});
   hero();ladder();bulk();queue();books();
 }
